@@ -1,0 +1,24 @@
+{
+  "description": "Create a weather fetching skill from a simple natural-language description",
+  "input": {
+    "skill_description": "Create a skill that fetches current weather conditions for any city using a free weather API",
+    "skill_name": "weather-fetcher",
+    "output_path": "/mnt/skills/user"
+  },
+  "expected_output": {
+    "status": "success",
+    "skill_path": "/mnt/skills/user/weather-fetcher",
+    "skill_name": "weather-fetcher",
+    "files_created": [
+      {"path": "SKILL.md", "size_bytes": 3240},
+      {"path": "README.md", "size_bytes": 1820},
+      {"path": "helper.py", "size_bytes": 1180},
+      {"path": "config.json", "size_bytes": 245},
+      {"path": "examples/example1.json", "size_bytes": 318},
+      {"path": "examples/example2.json", "size_bytes": 295}
+    ],
+    "skill_summary": "The 'weather-fetcher' skill fetches current weather conditions for any city using a free weather API. Edit SKILL.md to refine agent instructions before use.",
+    "confidence": 0.96
+  },
+  "notes": "This is a straightforward API-integration skill. The agent infers that a helper.py is needed for HTTP requests and a config.json for the API endpoint URL."
+}

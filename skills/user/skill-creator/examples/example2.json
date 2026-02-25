@@ -1,0 +1,21 @@
+{
+  "description": "Handle an edge case where the skill already exists and the user attempts to recreate it without --overwrite",
+  "input": {
+    "skill_description": "Create a skill that analyzes sentiment in customer feedback text",
+    "skill_name": "sentiment-analyzer",
+    "output_path": "/mnt/skills/user"
+  },
+  "scenario": "skill-already-exists",
+  "pre_condition": "A directory named 'sentiment-analyzer' already exists at /mnt/skills/user/sentiment-analyzer",
+  "expected_output": {
+    "status": "error",
+    "message": "Skill 'sentiment-analyzer' already exists at /mnt/skills/user/sentiment-analyzer. Use --overwrite to replace it.",
+    "skill_path": "/mnt/skills/user/sentiment-analyzer"
+  },
+  "expected_agent_behavior": "The agent should detect the existing directory, report the conflict clearly, and ask the user whether to overwrite or choose a new name before proceeding.",
+  "resolution": {
+    "option_a": "Re-invoke with overwrite=true to replace all files",
+    "option_b": "Re-invoke with a new skill_name such as 'sentiment-analyzer-v2'"
+  },
+  "notes": "Error responses always include a human-readable message and the conflicting path so the user can take corrective action."
+}
